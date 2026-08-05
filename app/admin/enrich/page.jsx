@@ -59,6 +59,7 @@ export default function EnrichPage() {
     let checkedTotal = 0;
     let stats = {};
     let report = [];
+    let offset = 0; // positional cursor — advances by nextOffset regardless of writes
 
     try {
       for (let i = 0; i < 1000; i++) {
@@ -66,7 +67,7 @@ export default function EnrichPage() {
           method: "POST",
           credentials: "same-origin",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ destinationSlug: destination, dryRun, force }),
+          body: JSON.stringify({ destinationSlug: destination, dryRun, force, offset }),
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok) {
@@ -79,8 +80,10 @@ export default function EnrichPage() {
         report = report.concat(json.report ?? []).slice(-300);
         patch(stage.key, { checkedTotal, remaining: json.remaining, stats, report });
 
-        // Nothing processed but work remains — stop rather than spin.
-        if ((json.checked ?? 0) === 0) break;
+        // Advance the cursor. If it didn't move, the window was empty — stop.
+        const prev = offset;
+        offset = json.nextOffset ?? offset + (json.checked ?? 0);
+        if (offset <= prev) break;
         if ((json.remaining ?? 0) <= 0) break;
       }
       patch(stage.key, { running: false, done: true });
@@ -160,6 +163,7 @@ const STAT_LABELS = {
   lowConfidence: "Low confidence", ambiguous: "Ambiguous", noMatch: "No match",
   extracted: "Extracted", unchanged: "Unchanged", noFacts: "No facts", blocked: "Blocked (robots)",
   fetchErrors: "Fetch errors", generated: "Generated", insufficient: "Insufficient facts", errors: "Errors",
+  skipped: "Skipped (already done)",
 };
 
 function StagePanel({ stage, st, onToggle, onRun }) {

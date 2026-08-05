@@ -30,7 +30,7 @@ export async function POST(request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const { destinationSlug, limit = DEFAULT_LIMIT, dryRun = false, force = false, retryFailed = false } = body;
+  const { destinationSlug, limit = DEFAULT_LIMIT, dryRun = false, force = false, retryFailed = false, offset = 0 } = body;
   if (!destinationSlug) {
     return NextResponse.json({ error: "Send { destinationSlug }." }, { status: 400 });
   }
@@ -58,6 +58,7 @@ export async function POST(request) {
       force,
       retryFailed,
       limit: Math.min(Number(limit) || DEFAULT_LIMIT, 50),
+      offset: Math.max(0, Number(offset) || 0),
     });
     console.log(
       `[enrich:places] ${user.email ?? user.id} → ${destination.slug}: ${result.checked} checked, ${result.stats.matched} matched, ${result.remaining} remaining`
