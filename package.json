@@ -7,9 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "enrich:places": "node scripts/enrich-places.mjs"
+    "enrich:places": "node scripts/enrich-places.mjs",
+    "enrich:facts": "node scripts/enrich-facts.mjs",
+    "enrich:descriptions": "node scripts/enrich-descriptions.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0",
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.45.4",
     "lucide-react": "^0.454.0",
