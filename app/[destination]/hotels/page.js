@@ -6,6 +6,8 @@ import SiteFooter from "@/components/SiteFooter";
 import HotelCard from "@/components/HotelCard";
 import { Container, Reveal } from "@/components/ui";
 
+export const revalidate = 60;
+
 export async function generateMetadata({ params }) {
   const { destination: slug } = await params;
   const destination = await getDestinationBySlug(slug);
@@ -18,13 +20,21 @@ export async function generateMetadata({ params }) {
 
 export default async function HotelsPage({ params, searchParams }) {
   const { destination: slug } = await params;
-  const query = await searchParams;
+  const query = (await searchParams) ?? {};
   const destination = await getDestinationBySlug(slug);
   if (!destination) notFound();
 
   const cities = await getCities(destination.id);
-  const activeCity = cities.find((c) => c.slug === query?.city);
-  const hotels = await getHotels(destination.id, { cityId: activeCity?.id });
+
+  const citySlug =
+    typeof query.city === "string" && query.city !== "undefined" && query.city !== ""
+      ? query.city
+      : null;
+  const activeCity = citySlug ? cities.find((c) => c.slug === citySlug) : null;
+
+  const options = {};
+  if (activeCity?.id) options.cityId = activeCity.id;
+  const hotels = await getHotels(destination.id, options);
 
   return (
     <>
