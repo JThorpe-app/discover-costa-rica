@@ -47,7 +47,7 @@ export default function HotelCard({ hotel, destinationSlug, showAmenities = 4 })
               <span className="text-navy">{hotel.price_band}</span>
               <span className="text-ink/25">{"$$$$".slice(hotel.price_band.length)}</span>
             </b>
-            <span className="text-[11px] uppercase tracking-[0.06em] text-ink/45">Nightly price</span>
+            <span className="text-[11px] uppercase tracking-[0.06em] text-ink/45">Price tier</span>
           </span>
         )}
       </div>

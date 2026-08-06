@@ -10,6 +10,11 @@ import SiteFooter from "@/components/SiteFooter";
 import HotelCard from "@/components/HotelCard";
 import { Container, Media } from "@/components/ui";
 
+// Revalidate the cached Supabase reads (matches the hotels listing page).
+// Without this the detail page's fetch is cached indefinitely, so schema/data
+// changes — like the price_band column — never surface.
+export const revalidate = 60;
+
 const AMENITY_ICONS = {
   pool: Waves, wifi: Wifi, breakfast: Coffee, "ocean-view": Eye,
   spa: Flower2, restaurant: UtensilsCrossed, parking: Car, ac: Snowflake,
@@ -164,7 +169,7 @@ export default async function HotelDetail({ params }) {
                       <span className="text-ink/25">{"$$$$".slice(hotel.price_band.length)}</span>
                     </span>
                     <span className="mt-2 block text-[0.72rem] uppercase tracking-[0.14em] text-ink/40">
-                      Price band
+                      Price tier
                     </span>
                   </>
                 ) : (

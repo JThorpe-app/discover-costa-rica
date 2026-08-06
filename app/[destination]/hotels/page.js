@@ -55,7 +55,9 @@ export default async function HotelsPage({ params, searchParams }) {
           <p className="mt-5 max-w-[60ch] text-lede text-ink/55">
             {hotels.length} {hotels.length === 1 ? "hotel" : "hotels"}
             {activeCity ? ` in ${activeCity.name}` : ""}, from beachfront rooms to
-            cliffside villas. Prices are the lowest nightly rate we&apos;ve seen.
+            cliffside villas. Prices are shown as bands — $ (budget) to $$$$
+            (luxury) — an approximate nightly tier based on published rates,
+            not a quote — check with the property for current pricing.
           </p>
 
           {cities.length > 1 && (
