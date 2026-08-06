@@ -9,7 +9,8 @@
     "lint": "next lint",
     "enrich:places": "node scripts/enrich-places.mjs",
     "enrich:facts": "node scripts/enrich-facts.mjs",
-    "enrich:descriptions": "node scripts/enrich-descriptions.mjs"
+    "enrich:descriptions": "node scripts/enrich-descriptions.mjs",
+    "enrich:clear-google": "node scripts/clear-google-content.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",
