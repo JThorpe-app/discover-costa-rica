@@ -38,12 +38,16 @@ export default function HotelCard({ hotel, destinationSlug, showAmenities = 4 })
           </span>
         )}
 
-        {hotel.price_from && (
+        {hotel.price_band && (
           <span className="absolute bottom-4 right-4 z-[2] rounded-tile bg-white/90 px-4 py-2.5 text-right leading-tight backdrop-blur-md">
-            <b className="block font-display text-[1.15rem] font-normal text-navy">
-              ${hotel.price_from}
+            <b
+              className="block font-display text-[1.35rem] font-normal tracking-[0.06em]"
+              aria-label={`Price band ${hotel.price_band} of $$$$`}
+            >
+              <span className="text-navy">{hotel.price_band}</span>
+              <span className="text-ink/25">{"$$$$".slice(hotel.price_band.length)}</span>
             </b>
-            <span className="text-[11px] uppercase tracking-[0.06em] text-ink/45">From / night</span>
+            <span className="text-[11px] uppercase tracking-[0.06em] text-ink/45">Nightly price</span>
           </span>
         )}
       </div>

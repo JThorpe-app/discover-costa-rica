@@ -154,13 +154,17 @@ export default async function HotelDetail({ params }) {
 
               {/* ---- booking sidebar ---- */}
               <aside className="h-fit rounded-card bg-white p-9 shadow-soft lg:sticky lg:top-32">
-                {hotel.price_from ? (
+                {hotel.price_band ? (
                   <>
-                    <span className="block font-display text-[2.4rem] font-normal leading-none text-navy">
-                      ${hotel.price_from}
+                    <span
+                      className="block font-display text-[2.4rem] font-normal leading-none tracking-[0.06em]"
+                      aria-label={`Price band ${hotel.price_band} of $$$$`}
+                    >
+                      <span className="text-navy">{hotel.price_band}</span>
+                      <span className="text-ink/25">{"$$$$".slice(hotel.price_band.length)}</span>
                     </span>
                     <span className="mt-2 block text-[0.72rem] uppercase tracking-[0.14em] text-ink/40">
-                      From / night · {hotel.price_currency ?? "USD"}
+                      Price band
                     </span>
                   </>
                 ) : (
