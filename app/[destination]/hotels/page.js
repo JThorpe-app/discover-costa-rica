@@ -5,6 +5,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import HotelCard from "@/components/HotelCard";
 import { Container, Reveal } from "@/components/ui";
+import { isPublisherOwned } from "@/lib/ownership";
 
 export const revalidate = 60;
 
@@ -59,6 +60,12 @@ export default async function HotelsPage({ params, searchParams }) {
             (luxury) — an approximate nightly tier based on published rates,
             not a quote — check with the property for current pricing.
           </p>
+          {hotels.some(isPublisherOwned) && (
+            <p className="mt-4 max-w-[60ch] text-[0.95rem] leading-relaxed text-ink/70">
+              <b className="font-semibold text-navy">Disclosure:</b> Layan Hotel &amp; Spa,
+              listed first, is owned by the publisher of this guide.
+            </p>
+          )}
 
           {cities.length > 1 && (
             <div className="mt-9 flex flex-wrap gap-2">

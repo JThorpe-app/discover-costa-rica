@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Star, MapPin, Waves, Wifi, Coffee, Eye, Flower2, UtensilsCrossed, Car, Snowflake } from "lucide-react";
 import { Media } from "./ui";
+import { isPublisherOwned, OWNED_BADGE_TEXT } from "@/lib/ownership";
 
 /**
  * One hotel. Knows nothing about the grid around it — adding a hotel is a
@@ -35,6 +36,12 @@ export default function HotelCard({ hotel, destinationSlug, showAmenities = 4 })
           <span className="absolute left-4 top-4 z-[2] inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-navy/40 px-3 py-1.5 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-md">
             <MapPin size={13} aria-hidden="true" />
             {hotel.city.name}
+          </span>
+        )}
+
+        {isPublisherOwned(hotel) && (
+          <span className="absolute right-4 top-4 z-[2] max-w-[55%] rounded-full bg-white/90 px-3 py-1.5 text-[11.5px] font-semibold leading-tight text-navy backdrop-blur-md">
+            {OWNED_BADGE_TEXT}
           </span>
         )}
 

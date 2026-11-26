@@ -9,6 +9,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import HotelCard from "@/components/HotelCard";
 import { Container, Media } from "@/components/ui";
+import { isPublisherOwned, OWNED_BADGE_TEXT } from "@/lib/ownership";
 
 // Revalidate the cached Supabase reads (matches the hotels listing page).
 // Without this the detail page's fetch is cached indefinitely, so schema/data
@@ -104,6 +105,11 @@ export default async function HotelDetail({ params }) {
                   {hotel.city.name}
                 </span>
               )}
+              {isPublisherOwned(hotel) && (
+                <span className="mb-3 ml-2 inline-flex items-center rounded-full bg-white/90 px-3 py-1.5 text-[11.5px] font-semibold text-navy backdrop-blur-md">
+                  {OWNED_BADGE_TEXT}
+                </span>
+              )}
               <h1 className="max-w-[18ch] font-display text-h2 font-normal text-white [text-shadow:0_2px_12px_rgba(0,0,0,.35)]">
                 {hotel.name}
               </h1>
@@ -116,6 +122,12 @@ export default async function HotelDetail({ params }) {
           <Container>
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.6fr_1fr]">
               <article className="rounded-card bg-white p-9 shadow-soft">
+                {isPublisherOwned(hotel) && (
+                  <p className="mb-6 rounded-tile bg-sand px-4 py-3 text-[0.95rem] leading-relaxed text-ink/75">
+                    Layan Hotel &amp; Spa is owned by the publisher of Discover Costa Rica, which is why
+                    it&apos;s listed first.
+                  </p>
+                )}
                 {rating ? (
                   <div className="mb-6 flex items-center gap-1.5" aria-label={`${rating} out of 5`}>
                     {[1, 2, 3, 4, 5].map((n) => (
