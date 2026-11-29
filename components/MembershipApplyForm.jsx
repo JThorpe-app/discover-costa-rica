@@ -43,6 +43,15 @@ export default function MembershipApplyForm({ destinations = [] }) {
       </div>
 
       <div className="mt-6">
+        <label htmlFor="ma-phone" className={label}>
+          Phone <span className="font-normal normal-case tracking-normal text-ink/45">(optional)</span>
+        </label>
+        <input id="ma-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} defaultValue={v.phone ?? ""}
+          aria-invalid={!!e.phone} aria-describedby={e.phone ? "ma-phone-err" : undefined} className={field} />
+        {e.phone && <p id="ma-phone-err" className="mt-2 text-[0.85rem] text-[#b42318]">{e.phone}</p>}
+      </div>
+
+      <div className="mt-6">
         <label htmlFor="ma-destination" className={label}>Destination</label>
         <input id="ma-destination" name="destination" list="ma-destinations" defaultValue={v.destination ?? ""}
           placeholder="Where in Costa Rica?" className={field} />
@@ -57,6 +66,16 @@ export default function MembershipApplyForm({ destinations = [] }) {
         <textarea id="ma-notes" name="notes" rows={5} defaultValue={v.notes ?? ""}
           placeholder="When you’d like to travel, who’s coming, anything we should know."
           className={`${field} resize-y`} />
+      </div>
+
+      {/* SMS consent: unchecked by default and never required. After a
+          failed submit it keeps only what the applicant ticked. */}
+      <div className="mt-6 flex items-start gap-3">
+        <input id="ma-sms" name="sms_consent" type="checkbox" value="yes" defaultChecked={v.smsConsent === true}
+          className="mt-[0.2rem] h-5 w-5 shrink-0 accent-green" />
+        <label htmlFor="ma-sms" className="text-[0.9rem] leading-relaxed text-ink/70">
+          I agree to receive automated text messages from Three Keys at the number provided about my trips. Consent is not a condition of membership. Message and data rates may apply. Reply STOP to unsubscribe.
+        </label>
       </div>
 
       {/* Honeypot — hidden from people and screen readers. */}
