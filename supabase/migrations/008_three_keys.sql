@@ -59,8 +59,11 @@ create policy "public apply" on membership_applications
 -- Grants are separate from RLS. Without the insert grant the form fails
 -- with 42501 regardless of the policy above. Select is revoked so the
 -- table can't be read even if a select policy is added by mistake later.
+-- RLS does not cover truncate, references or trigger, so those are revoked
+-- as well.
 grant insert on membership_applications to anon, authenticated;
 revoke select, update, delete on membership_applications from anon, authenticated;
+revoke truncate, references, trigger on membership_applications from anon, authenticated;
 
 notify pgrst, 'reload schema';
 
