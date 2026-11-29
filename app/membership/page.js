@@ -28,7 +28,7 @@ export const revalidate = 60;
 export const metadata = {
   title: "Three Keys — The Costa Rica concierge membership | Discover Costa Rica",
   description:
-    "Fifty places. Member rates at the hotels we own, two trips planned a year, and the playbook we use ourselves. We never add anything to your rate.",
+    "We work with a selected few hotels and vacation rentals in Costa Rica. Member rates at the hotels we own, two trips planned a year, and the playbook we use ourselves. We never add anything to your rate.",
 };
 
 const BENEFITS = [
@@ -83,7 +83,10 @@ export default async function MembershipPage() {
         {/* =========================== Three Keys band =========================== */}
         <div className="bg-charcoal text-white">
           {/* ---- hero ---- */}
-          <section className="relative flex min-h-[680px] items-center justify-center overflow-hidden [height:100svh]">
+          {/* pt = header height, so the header never covers the hero copy.
+              min-h, not a fixed height: if the copy is taller than the screen
+              (phones), the hero grows instead of centring it up under the header. */}
+          <section className="relative flex min-h-[max(680px,100svh)] items-center justify-center overflow-hidden pt-[var(--header-h)]">
             <div className="absolute inset-0 z-0">
               {destination.heroUrl ? (
                 <img
@@ -102,17 +105,17 @@ export default async function MembershipPage() {
               className="absolute inset-0 z-[2] bg-[linear-gradient(180deg,rgba(23,23,26,.55)_0%,rgba(23,23,26,.35)_45%,rgba(23,23,26,1)_100%)]"
             />
 
-            <div className="relative z-[3] w-full pb-24 pt-36 text-center">
+            <div className="relative z-[3] w-full pb-24 pt-12 text-center">
               <Container>
-                <div className="mb-5 flex items-center justify-center gap-6">
-                  <i className="block h-[2px] w-[clamp(2rem,4vw,3.6rem)] bg-gold" />
-                  <span className="text-[clamp(1.05rem,1.7vw,1.45rem)] font-semibold uppercase tracking-[0.55em] [text-indent:0.55em]">
+                <div className="mb-5 flex items-center justify-center gap-4 sm:gap-6">
+                  <i className="block h-[2px] w-[clamp(1.25rem,4vw,3.6rem)] bg-gold" />
+                  <span className="whitespace-nowrap text-[clamp(1.05rem,1.7vw,1.45rem)] font-semibold uppercase tracking-[0.55em] [text-indent:0.55em]">
                     Three Keys
                   </span>
-                  <i className="block h-[2px] w-[clamp(2rem,4vw,3.6rem)] bg-gold" />
+                  <i className="block h-[2px] w-[clamp(1.25rem,4vw,3.6rem)] bg-gold" />
                 </div>
                 <p className="text-[0.78rem] font-semibold uppercase tracking-[0.3em] [text-indent:0.3em] text-white/65">
-                  The Costa Rica concierge membership — fifty places
+                  The Costa Rica concierge membership
                 </p>
 
                 <h1 className="mt-10 font-display text-h1 font-light [text-shadow:0_2px_12px_rgba(0,0,0,.3)]">
@@ -121,6 +124,7 @@ export default async function MembershipPage() {
                 </h1>
 
                 <p className="mx-auto mt-12 max-w-[640px] text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.6] text-white/85">
+                  We work with a selected few hotels and vacation rentals in Costa Rica.
                   We own hotels here. We never add anything to your rate. Where a partner
                   property pays us a commission, it comes out of their side. Members get our
                   rates, two trips planned a year, and the playbook we use ourselves.
@@ -201,27 +205,18 @@ export default async function MembershipPage() {
           {/* ---- founding terms ---- */}
           <section className="border-t border-white/10 py-section">
             <Container>
-              <BandHead eyebrow="Founding terms" title="Fifty places" />
-              <div className="mx-auto grid max-w-[56rem] grid-cols-1 gap-px overflow-hidden rounded-card bg-white/10 md:grid-cols-2">
-                <div className="bg-charcoal p-10">
+              <BandHead eyebrow="Founding terms" title="What membership costs" />
+              <div className="mx-auto max-w-[32rem] overflow-hidden rounded-card bg-white/10 p-px">
+                <div className="rounded-[inherit] bg-charcoal p-10 text-center">
                   <span className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-gold">
-                    First fifty members
+                    Founding members
                   </span>
                   <p className="mt-4 font-display text-[clamp(3rem,6vw,4.5rem)] font-light leading-none">
-                    $499<span className="ml-2 font-body text-[1rem] text-white/50">a year</span>
+                    $499<span className="ml-2 font-body text-[1rem] text-white/50">for the first year</span>
                   </p>
                   <p className="mt-5 leading-relaxed text-white/65">
-                    Locked at that rate for as long as you stay a member.
+                    $499 for the first year, held for life as long as you stay a member.
                   </p>
-                </div>
-                <div className="bg-charcoal p-10">
-                  <span className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-white/45">
-                    After the fiftieth place
-                  </span>
-                  <p className="mt-4 font-display text-[clamp(3rem,6vw,4.5rem)] font-light leading-none text-white/70">
-                    $999<span className="ml-2 font-body text-[1rem] text-white/40">a year</span>
-                  </p>
-                  <p className="mt-5 leading-relaxed text-white/50">New members pay $999.</p>
                 </div>
               </div>
               <p className="mx-auto mt-8 max-w-[60ch] text-center text-[0.9rem] leading-relaxed text-white/50">

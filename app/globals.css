@@ -5,6 +5,10 @@
 :root {
   --green: #84B53F;
   --navy: #0B1F35;
+  /* Unscrolled SiteHeader height. SiteHeader measures and overwrites this;
+     the value here is the first-paint estimate: 3.4rem logo + 2 × (1.9rem − 5px)
+     padding + 1px border. */
+  --header-h: calc(7.2rem - 9px);
 }
 
 html { scroll-behavior: smooth; }

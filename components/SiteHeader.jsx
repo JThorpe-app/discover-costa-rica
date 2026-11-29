@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
@@ -35,6 +35,7 @@ function Mark({ className = "" }) {
 export default function SiteHeader({ destination, transparent = false }) {
   const [stuck, setStuck] = useState(!transparent);
   const [open, setOpen] = useState(false);
+  const headerRef = useRef(null);
   const base = `/${destination.slug}`;
 
   useEffect(() => {
@@ -44,6 +45,22 @@ export default function SiteHeader({ destination, transparent = false }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [transparent]);
+
+  // Publish the unscrolled header height as --header-h so a full-bleed hero
+  // can pad itself clear of the fixed header. The height depends on content
+  // (the destination name wraps at some widths), so it is measured, not
+  // hard-coded. Only the unscrolled height is recorded: the hero is at the
+  // top of the page, and updating it while scrolled would shift the layout.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || stuck && transparent) return;
+    const set = () =>
+      document.documentElement.style.setProperty("--header-h", `${el.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [stuck, transparent]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -55,6 +72,7 @@ export default function SiteHeader({ destination, transparent = false }) {
   return (
     <>
       <header
+        ref={headerRef}
         className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-[24px] transition-all duration-500 ${
           stuck
             ? "border-white/10 bg-navy/85 shadow-[0_10px_40px_rgba(7,27,41,.22)]"
