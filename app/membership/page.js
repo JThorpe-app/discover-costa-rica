@@ -46,7 +46,7 @@ const BENEFITS = [
   },
   {
     title: "Priority on reservations",
-    body: "When dates at our properties are in demand, members are first in line to reserve them.",
+    body: "Two rooms held for members in each peak window until 30 days out, first come among members.",
   },
 ];
 
