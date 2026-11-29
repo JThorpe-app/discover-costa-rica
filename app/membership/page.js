@@ -7,6 +7,7 @@ import {
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import HotelCard from "@/components/HotelCard";
+import MembershipApplyForm from "@/components/MembershipApplyForm";
 import { Container, Reveal, Scene } from "@/components/ui";
 import { isPublisherOwned } from "@/lib/ownership";
 
@@ -245,6 +246,7 @@ export default async function MembershipPage() {
                   and reply by email.
                 </p>
               </div>
+              <MembershipApplyForm destinations={destinations.map((d) => d.name)} />
             </div>
           </Container>
         </section>
