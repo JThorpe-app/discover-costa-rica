@@ -18,7 +18,7 @@ const inter = Inter({
 export const metadata = {
   title: "Discover Costa Rica",
   description:
-    "Independent travel guides to Costa Rica — where to stay, what to do, and how to plan the trip.",
+    "An owner-operated guide to Manuel Antonio — where to stay, what to do, and how to plan the trip.",
 };
 
 export default function RootLayout({ children }) {

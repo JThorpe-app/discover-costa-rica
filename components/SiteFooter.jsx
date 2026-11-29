@@ -14,7 +14,7 @@ export default function SiteFooter({ destination }) {
               {destination.country?.name ?? "Costa Rica"}
             </span>
             <p className="mt-5 text-[0.9rem] leading-relaxed">
-              An independent guide to Costa Rica&apos;s central Pacific coast.
+              An owner-operated guide to {destination.name}.
             </p>
           </div>
 
@@ -26,7 +26,7 @@ export default function SiteFooter({ destination }) {
         </div>
 
         <div className="mt-12 border-t border-white/10 pt-6 text-[0.78rem] text-white/40">
-          <p>© {new Date().getFullYear()} Discover Costa Rica. An independent travel guide.</p>
+          <p>© {new Date().getFullYear()} Discover Costa Rica. An owner-operated guide to {destination.name}.</p>
           <p className="mt-2">
             Disclosure: Layan Hotel &amp; Spa is owned by the publisher of this site.
           </p>
