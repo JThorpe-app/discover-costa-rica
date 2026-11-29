@@ -21,6 +21,9 @@ module.exports = {
         turquoise: "#1FA8A0",
         shallow: "#7FD5CE",
         sunrise: "#E9A23B",
+        // Three Keys band — dark charcoal with a gold accent, /membership only.
+        charcoal: "#17171a",
+        gold: "#c8a560",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],

@@ -4,6 +4,7 @@ import "./globals.css";
 const fraunces = Fraunces({
   subsets: ["latin"],
   weight: ["300", "400"],
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });

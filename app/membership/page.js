@@ -1,0 +1,269 @@
+import { notFound } from "next/navigation";
+import {
+  getDestinationBySlug,
+  getPublishedDestinations,
+  getThreeKeysHotels,
+} from "@/lib/destinations";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import HotelCard from "@/components/HotelCard";
+import { Container, Reveal, Scene } from "@/components/ui";
+import { isPublisherOwned } from "@/lib/ownership";
+
+/**
+ * /membership — Three Keys.
+ *
+ * Part of this site, not a separate brand: same header, footer, type and
+ * components. The one exception is the charcoal-and-gold band that runs
+ * from the hero through the founding terms. The application form sits
+ * back on the site's light sand.
+ *
+ * Voice: members apply and reserve. Never "book", "sign up", "customer",
+ * "points" or "rewards" — including in anything added here later.
+ */
+
+export const revalidate = 60;
+
+export const metadata = {
+  title: "Three Keys — The Costa Rica concierge membership | Discover Costa Rica",
+  description:
+    "Fifty places. Member rates at the hotels we own, two trips planned a year, and the playbook we use ourselves. We never add anything to your rate.",
+};
+
+const BENEFITS = [
+  {
+    title: "Member rates",
+    body: "The rate we set for members at the properties we own, and at partner properties that extend it to you.",
+  },
+  {
+    title: "Two trips, planned",
+    body: "Twice a year we plan a trip end to end — where to stay, how to get there, and what each day holds.",
+  },
+  {
+    title: "The playbook",
+    body: "The notes we use ourselves: the rooms worth asking for, when to go where, and the guides and drivers we call.",
+  },
+  {
+    title: "Priority on reservations",
+    body: "When dates at our properties are in demand, members are first in line to reserve them.",
+  },
+];
+
+const PAID = [
+  {
+    title: "Our own properties",
+    body: "We own them. There is no agency in the middle, so the member rate is our rate.",
+  },
+  {
+    title: "Partner properties",
+    body: "We never add anything to your rate. Where a partner property pays us a commission, it comes out of their side.",
+  },
+  {
+    title: "Concierge by the job",
+    body: "Anything beyond the two planned trips is quoted per request, at our cost plus a stated fee, agreed before we start.",
+  },
+];
+
+export default async function MembershipPage() {
+  // /membership sits outside /[destination], but the shared header and
+  // footer need one. Same resolution as the root redirect.
+  const destinations = await getPublishedDestinations();
+  const destination = await getDestinationBySlug(destinations[0]?.slug ?? "manuel-antonio");
+  if (!destination) notFound();
+
+  const hotels = (await getThreeKeysHotels()).filter((h) => h.destinationSlug);
+  const owned = hotels.filter(isPublisherOwned);
+
+  return (
+    <>
+      <SiteHeader destination={destination} transparent />
+
+      <main>
+        {/* =========================== Three Keys band =========================== */}
+        <div className="bg-charcoal text-white">
+          {/* ---- hero ---- */}
+          <section className="relative flex min-h-[680px] items-center justify-center overflow-hidden [height:100svh]">
+            <div className="absolute inset-0 z-0">
+              {destination.heroUrl ? (
+                <img
+                  src={destination.heroUrl}
+                  alt=""
+                  fetchPriority="high"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover [filter:brightness(.55)_saturate(.85)]"
+                />
+              ) : (
+                <Scene sky="dusk" />
+              )}
+            </div>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 z-[2] bg-[linear-gradient(180deg,rgba(23,23,26,.55)_0%,rgba(23,23,26,.35)_45%,rgba(23,23,26,1)_100%)]"
+            />
+
+            <div className="relative z-[3] w-full pb-24 pt-36 text-center">
+              <Container>
+                <div className="mb-5 flex items-center justify-center gap-6">
+                  <i className="block h-[2px] w-[clamp(2rem,4vw,3.6rem)] bg-gold" />
+                  <span className="text-[clamp(1.05rem,1.7vw,1.45rem)] font-semibold uppercase tracking-[0.55em] [text-indent:0.55em]">
+                    Three Keys
+                  </span>
+                  <i className="block h-[2px] w-[clamp(2rem,4vw,3.6rem)] bg-gold" />
+                </div>
+                <p className="text-[0.78rem] font-semibold uppercase tracking-[0.3em] [text-indent:0.3em] text-white/65">
+                  The Costa Rica concierge membership — fifty places
+                </p>
+
+                <h1 className="mt-10 font-display text-h1 font-light [text-shadow:0_2px_12px_rgba(0,0,0,.3)]">
+                  <span className="block">Ctrl. Alt.</span>
+                  <span className="block italic text-gold">Escape.</span>
+                </h1>
+
+                <p className="mx-auto mt-12 max-w-[640px] text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.6] text-white/85">
+                  We own hotels here. We never add anything to your rate. Where a partner
+                  property pays us a commission, it comes out of their side. Members get our
+                  rates, two trips planned a year, and the playbook we use ourselves.
+                </p>
+
+                <a
+                  href="#apply"
+                  className="mt-12 inline-flex h-[64px] items-center justify-center rounded-tile bg-gold px-[2.6rem] text-[0.88rem] font-semibold uppercase tracking-[0.09em] text-charcoal transition-all hover:-translate-y-1 hover:brightness-110"
+                >
+                  Apply for membership
+                </a>
+              </Container>
+            </div>
+          </section>
+
+          {/* ---- benefits ---- */}
+          <section className="pb-section">
+            <Container>
+              <BandHead eyebrow="Membership" title="What members get" />
+              <div className="grid grid-cols-1 gap-px overflow-hidden rounded-card bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+                {BENEFITS.map((b, i) => (
+                  <Reveal key={b.title} delay={i * 70} className="h-full">
+                    <div className="h-full bg-charcoal p-8">
+                      <span className="block font-display text-[1.1rem] text-gold">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-4 font-display text-h3 font-normal">{b.title}</h3>
+                      <p className="mt-3 text-[0.95rem] leading-relaxed text-white/60">{b.body}</p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </Container>
+          </section>
+
+          {/* ---- how we are paid ---- */}
+          <section className="border-t border-white/10 py-section">
+            <Container>
+              <BandHead eyebrow="Plainly" title="How we are paid" />
+              <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+                {PAID.map((p, i) => (
+                  <Reveal key={p.title} delay={i * 70}>
+                    <div className="border-l-[3px] border-gold pl-6">
+                      <h3 className="font-display text-h3 font-normal">{p.title}</h3>
+                      <p className="mt-3 leading-relaxed text-white/65">{p.body}</p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </Container>
+          </section>
+
+          {/* ---- properties ---- */}
+          <section id="properties" className="border-t border-white/10 py-section">
+            <Container>
+              <BandHead eyebrow="Where members stay" title="Properties" />
+              {owned.length > 0 && (
+                <p className="mx-auto -mt-6 mb-12 max-w-[60ch] text-center text-[0.95rem] leading-relaxed text-white/70">
+                  <b className="font-semibold text-white">Disclosure:</b>{" "}
+                  {owned.map((h) => h.name).join(", ")}{" "}
+                  {owned.length === 1 ? "is" : "are"} owned by the publisher of this guide.
+                </p>
+              )}
+              {hotels.length > 0 ? (
+                <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+                  {hotels.map((hotel, i) => (
+                    <Reveal key={hotel.id} delay={(i % 3) * 70}>
+                      <HotelCard hotel={hotel} destinationSlug={hotel.destinationSlug} />
+                    </Reveal>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-center text-white/50">Member properties are being added.</p>
+              )}
+            </Container>
+          </section>
+
+          {/* ---- founding terms ---- */}
+          <section className="border-t border-white/10 py-section">
+            <Container>
+              <BandHead eyebrow="Founding terms" title="Fifty places" />
+              <div className="mx-auto grid max-w-[56rem] grid-cols-1 gap-px overflow-hidden rounded-card bg-white/10 md:grid-cols-2">
+                <div className="bg-charcoal p-10">
+                  <span className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-gold">
+                    First fifty members
+                  </span>
+                  <p className="mt-4 font-display text-[clamp(3rem,6vw,4.5rem)] font-light leading-none">
+                    $499<span className="ml-2 font-body text-[1rem] text-white/50">a year</span>
+                  </p>
+                  <p className="mt-5 leading-relaxed text-white/65">
+                    Locked at that rate for as long as you stay a member.
+                  </p>
+                </div>
+                <div className="bg-charcoal p-10">
+                  <span className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-white/45">
+                    After the fiftieth place
+                  </span>
+                  <p className="mt-4 font-display text-[clamp(3rem,6vw,4.5rem)] font-light leading-none text-white/70">
+                    $999<span className="ml-2 font-body text-[1rem] text-white/40">a year</span>
+                  </p>
+                  <p className="mt-5 leading-relaxed text-white/50">New members pay $999.</p>
+                </div>
+              </div>
+              <p className="mx-auto mt-8 max-w-[60ch] text-center text-[0.9rem] leading-relaxed text-white/50">
+                No payment is taken on this page. Every application is reviewed, and accepted
+                members receive a payment link by email.
+              </p>
+            </Container>
+          </section>
+        </div>
+
+        {/* =========================== Application =========================== */}
+        <section id="apply" className="scroll-mt-24 bg-sand py-section">
+          <Container>
+            <div className="mx-auto max-w-[44rem]">
+              <div className="mb-10 text-center">
+                <span className="mb-4 inline-block text-[0.78rem] font-semibold uppercase tracking-[0.4em] [text-indent:0.4em] text-green">
+                  Apply
+                </span>
+                <h2 className="font-display text-h2 font-normal text-navy">Apply for a place</h2>
+                <p className="mx-auto mt-6 max-w-[52ch] text-lede text-ink/55">
+                  Tell us who you are and where you want to go. We read every application
+                  and reply by email.
+                </p>
+              </div>
+            </div>
+          </Container>
+        </section>
+      </main>
+
+      <SiteFooter destination={destination} />
+    </>
+  );
+}
+
+/** SectionHead, recoloured for the charcoal band. */
+function BandHead({ eyebrow, title, lede }) {
+  return (
+    <div className="mx-auto mb-[clamp(2.75rem,5vw,4.25rem)] max-w-[52rem] text-center">
+      <span className="mb-4 inline-block text-[0.78rem] font-semibold uppercase tracking-[0.4em] [text-indent:0.4em] text-gold">
+        {eyebrow}
+      </span>
+      <h2 className="font-display text-h2 font-normal text-white">{title}</h2>
+      {lede && <p className="mx-auto mt-6 max-w-[60ch] text-lede text-white/55">{lede}</p>}
+    </div>
+  );
+}
