@@ -49,12 +49,12 @@ const BENEFITS = [
     body: "One complimentary night a year at a property we own, and dinner for two at our restaurant.",
   },
   {
-    title: "Priority on reservations",
-    body: "Two rooms held for members in each peak window until 30 days out, first come among members.",
+    title: "Someone to call",
+    body: "When something goes sideways at 9pm on a Sunday — a cancelled transfer, a hotel that lost your booking, a closed road — you call one number and it gets handled.",
   },
   {
     title: "The playbook",
-    body: "Where to stay, what to do, who to trust. Written from the ground and corrected as things change.",
+    body: "Where to stay, what to do, who to trust. Written from the ground and kept current.",
   },
 ];
 
@@ -65,6 +65,7 @@ const TERMS = [
   "Dinner for two at our restaurant once per membership year, including one drink each.",
   "Free cancellation up to 48 hours before arrival at properties we own, or 7 days during high season (1 December – 30 April).",
   "The 15% member rate applies at properties we own and cannot be combined with other offers.",
+  "Two rooms held for members in each peak window until 30 days out, first come among members.",
 ];
 
 const PAID = [
@@ -78,7 +79,7 @@ const PAID = [
   },
   {
     title: "Concierge by the job",
-    body: "Anything beyond your planned trips is quoted per request, at our cost plus a stated fee, agreed before we start.",
+    body: "Reservations, drivers, guides and recommendations come with membership. Anything we arrange and pay for on your behalf is quoted at cost plus a stated fee, agreed before we start.",
   },
 ];
 
