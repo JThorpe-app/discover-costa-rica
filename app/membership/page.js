@@ -42,7 +42,7 @@ const BENEFITS = [
   },
   {
     title: "Cancel without penalty",
-    body: "Free cancellation up to 48 hours before arrival at the properties we own. No deposits held, no arguments.",
+    body: "Free cancellation up to 48 hours before arrival at the properties we own — 7 days in high season. No deposits held.",
   },
   {
     title: "A night and a dinner, on us",
@@ -56,6 +56,14 @@ const BENEFITS = [
     title: "The playbook",
     body: "Where to stay, what to do, who to trust. Written from the ground and corrected as things change.",
   },
+];
+
+// Fine print under the founding price.
+const TERMS = [
+  "One complimentary night per membership year at a property we own, subject to availability.",
+  "Dinner for two at our restaurant once per membership year, including one drink each.",
+  "Free cancellation up to 48 hours before arrival at properties we own, or 7 days during high season (1 December – 30 April).",
+  "The 15% member rate applies at properties we own and cannot be combined with other offers.",
 ];
 
 const PAID = [
@@ -237,7 +245,10 @@ export default async function MembershipPage() {
                   </p>
                 </div>
               </div>
-              <p className="mx-auto mt-8 max-w-[60ch] text-center text-[0.9rem] leading-relaxed text-white/50">
+              <ul className="mx-auto mt-8 max-w-[60ch] space-y-2 text-center text-[0.9rem] leading-relaxed text-white/50">
+                {TERMS.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+              <p className="mx-auto mt-6 max-w-[60ch] text-center text-[0.9rem] leading-relaxed text-white/50">
                 No payment is taken on this page. Every application is reviewed, and accepted
                 members receive a payment link by email.
               </p>
