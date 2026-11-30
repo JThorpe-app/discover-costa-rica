@@ -21,6 +21,7 @@ export default function SiteFooter({ destination }) {
           <nav className="flex flex-wrap gap-x-12 gap-y-3 text-[0.9rem]">
             <Link href={`${base}/hotels`} className="hover:text-white">Hotels</Link>
             <Link href={`${base}#discover`} className="hover:text-white">Discover</Link>
+            <Link href="/membership" className="hover:text-white">Membership</Link>
             <Link href="/login" className="hover:text-white">Admin</Link>
           </nav>
         </div>

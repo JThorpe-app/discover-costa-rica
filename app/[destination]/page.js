@@ -5,6 +5,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Hero from "@/components/Hero";
 import DiscoverSection from "@/components/DiscoverSection";
 import FeaturedHotels from "@/components/FeaturedHotels";
+import ThreeKeysBand from "@/components/ThreeKeysBand";
 
 export default async function DestinationHome({ params }) {
   const { destination: slug } = await params;
@@ -19,6 +20,7 @@ export default async function DestinationHome({ params }) {
       <main>
         <Hero destination={destination} />
         <DiscoverSection destination={destination} />
+        <ThreeKeysBand />
         <FeaturedHotels destination={destination} hotels={hotels} />
       </main>
       <SiteFooter destination={destination} />

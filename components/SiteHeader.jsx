@@ -12,10 +12,9 @@ import { Menu, X } from "lucide-react";
 const NAV = [
   { label: "Where to Stay", href: "hotels" },
   { label: "Things to Do", href: "#do" },
-  { label: "Beaches", href: "#beaches" },
   { label: "Restaurants", href: "#eat" },
-  { label: "Itineraries", href: "#itineraries" },
   { label: "Travel Guide", href: "#guide" },
+  { label: "Membership", href: "/membership" },
 ];
 
 function Mark({ className = "" }) {
@@ -67,7 +66,9 @@ export default function SiteHeader({ destination, transparent = false }) {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  const href = (target) => (target.startsWith("#") ? `${base}${target}` : `${base}/${target}`);
+  // "/x" = site-wide page; "#x" = section of this destination; "x" = page under it.
+  const href = (target) =>
+    target.startsWith("/") ? target : target.startsWith("#") ? `${base}${target}` : `${base}/${target}`;
 
   return (
     <>
