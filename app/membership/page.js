@@ -28,7 +28,7 @@ export const revalidate = 60;
 export const metadata = {
   title: "Three Keys — The Costa Rica insider membership | Discover Costa Rica",
   description:
-    "We work with a selected few hotels and vacation rentals in Costa Rica. Member rates at the hotels we own, two trips planned a year, and the playbook we use ourselves. We never add anything to your rate.",
+    "Your way into the Costa Rica most travelers never find.",
 };
 
 const BENEFITS = [
@@ -105,9 +105,9 @@ export default async function MembershipPage() {
               className="absolute inset-0 z-[2] bg-[linear-gradient(180deg,rgba(23,23,26,.55)_0%,rgba(23,23,26,.35)_45%,rgba(23,23,26,1)_100%)]"
             />
 
-            <div className="relative z-[3] w-full pb-24 pt-12 text-center">
+            <div className="relative z-[3] w-full pb-16 pt-6 text-center">
               <Container>
-                <div className="mb-5 flex items-center justify-center gap-4 sm:gap-6">
+                <div className="mb-3 flex items-center justify-center gap-4 sm:gap-6">
                   <i className="block h-[2px] w-[clamp(1.25rem,4vw,3.6rem)] bg-gold" />
                   <span className="whitespace-nowrap text-[clamp(1.05rem,1.7vw,1.45rem)] font-semibold uppercase tracking-[0.55em] [text-indent:0.55em]">
                     Three Keys
@@ -118,30 +118,30 @@ export default async function MembershipPage() {
                   The Costa Rica insider membership
                 </p>
 
-                <h1 className="mt-10 font-display text-h1 font-light [text-shadow:0_2px_12px_rgba(0,0,0,.3)]">
+                <h1 className="mt-6 font-display text-h1 font-light [text-shadow:0_2px_12px_rgba(0,0,0,.3)]">
                   <span className="block">Ctrl. Alt.</span>
                   <span className="block italic text-gold">Escape.</span>
                 </h1>
 
-                <p className="mx-auto mt-12 max-w-[640px] font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-light leading-[1.35] text-white">
+                <p className="mx-auto mt-6 max-w-[760px] font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-light leading-[1.35] text-white">
                   Your way into the Costa Rica most travelers never find.
                 </p>
-                <p className="mx-auto mt-6 max-w-[640px] text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.6] text-white/85">
+                <p className="mx-auto mt-3 max-w-[720px] text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.6] text-white/85">
                   No endless searching, no tourist traps, no guesswork — just the places, the
                   experiences and the people we’d send our own friends to.
                 </p>
-                <p className="mx-auto mt-4 max-w-[640px] text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.6] text-white/85">
+                <p className="mx-auto mt-2 max-w-[720px] text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.6] text-white/85">
                   Three Keys gives you two planned escapes a year, insider access to exceptional
                   places to stay, and the local knowledge we use ourselves.
                 </p>
 
                 <a
                   href="#apply"
-                  className="mt-12 inline-flex h-[64px] items-center justify-center rounded-tile bg-gold px-[2.6rem] text-[0.88rem] font-semibold uppercase tracking-[0.09em] text-charcoal transition-all hover:-translate-y-1 hover:brightness-110"
+                  className="mt-8 inline-flex h-[64px] items-center justify-center rounded-tile bg-gold px-[2.6rem] text-[0.88rem] font-semibold uppercase tracking-[0.09em] text-charcoal transition-all hover:-translate-y-1 hover:brightness-110"
                 >
                   Apply for membership
                 </a>
-                <p className="mt-5 text-[0.9rem] tracking-[0.04em] text-white/70">
+                <p className="mt-3 text-[0.9rem] tracking-[0.04em] text-white/70">
                   Founding membership — $499 a year.
                 </p>
               </Container>
@@ -220,10 +220,10 @@ export default async function MembershipPage() {
                     Founding members
                   </span>
                   <p className="mt-4 font-display text-[clamp(3rem,6vw,4.5rem)] font-light leading-none">
-                    $499<span className="ml-2 font-body text-[1rem] text-white/50">for the first year</span>
+                    $499<span className="ml-2 font-body text-[1rem] text-white/50">a year</span>
                   </p>
                   <p className="mt-5 leading-relaxed text-white/65">
-                    $499 for the first year, held for life as long as you stay a member.
+                    $499 a year, and your rate never goes up.
                   </p>
                 </div>
               </div>
