@@ -2,9 +2,9 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { createClient as createPlainClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { getServiceSupabase } from "@/lib/admin-auth";
+import { sendMagicLink } from "@/lib/member-invite";
 
 /**
  * Magic-link sign-in for members. No passwords.
@@ -13,9 +13,8 @@ import { getServiceSupabase } from "@/lib/admin-auth";
  * same reply as members, so the form cannot be used to find out who is a
  * member, and strangers cannot create accounts or use up the email quota.
  *
- * A member without an account gets one here (service role), already
- * confirmed and with no password, so the only way in is a magic link sent
- * to that inbox. Migration 010 links the account to the members row.
+ * sendMagicLink (lib/member-invite.js) creates the account if needed and
+ * sends the Supabase Magic Link email; admin invites use the same path.
  */
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -36,32 +35,13 @@ export async function sendMemberLink(_prev, formData) {
 
     const { data: member, error: lookupError } = await service
       .from("members")
-      .select("id, auth_user_id")
+      .select("id")
       .ilike("email", likeExact(email))
       .maybeSingle();
     if (lookupError) throw lookupError;
     if (!member) return SENT; // Same reply as a member; nothing sent.
 
-    if (!member.auth_user_id) {
-      const { error: createError } = await service.auth.admin.createUser({
-        email,
-        email_confirm: true,
-      });
-      // An existing account is fine: the magic link below signs it in.
-      if (createError && !/already|exists|registered/i.test(createError.message)) throw createError;
-    }
-
-    const origin = (await headers()).get("origin") ?? "";
-    const anon = createPlainClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-      { auth: { persistSession: false, autoRefreshToken: false, flowType: "implicit" } }
-    );
-    const { error: sendError } = await anon.auth.signInWithOtp({
-      email,
-      options: { shouldCreateUser: false, emailRedirectTo: `${origin}/members` },
-    });
-    if (sendError) throw sendError;
+    await sendMagicLink(service, email, (await headers()).get("origin") ?? "");
 
     return SENT;
   } catch (e) {
