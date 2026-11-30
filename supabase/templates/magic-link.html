@@ -1,0 +1,20 @@
+<!--
+  Supabase → Authentication → Emails → Magic Link. Paste this as the body.
+  Subject: Your Three Keys sign-in link
+
+  Supabase keeps this template in the dashboard, not in the repo; this file
+  is the copy of record. {{ .Token }} is the one-time code typed into
+  /members/sign-in (used by the installed iPhone app, where links open in
+  Safari). The link is unchanged. Both work once and expire together.
+  Authentication → Providers → Email → "Email OTP Length" must be 6, to
+  match the wording below.
+-->
+<h2>Sign in to Three Keys</h2>
+
+<p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/members">Sign in to your members area</a></p>
+
+<p>Or enter this code on the sign-in page:</p>
+
+<p style="font-size:28px;font-weight:600;letter-spacing:6px;font-family:monospace">{{ .Token }}</p>
+
+<p>The link and the code work once and expire after an hour. If you didn't ask to sign in, you can ignore this email.</p>

@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Markdown from "@/components/Markdown";
+import InstallPrompt from "@/components/InstallPrompt";
 import { Container, SectionHead } from "@/components/ui";
 import { signOutMember } from "@/app/members/actions";
 import { STATUS_LABEL, emailContact, sortTrips, tripDates, whatsappContact } from "@/lib/members";
@@ -96,6 +97,9 @@ function MemberView({ member, trips, playbook, playbookFailed, whatsapp, email }
             </p>
           </Container>
         )}
+        <Container>
+          <InstallPrompt />
+        </Container>
       </section>
 
       <section id="trips" className="bg-white py-section">
