@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
@@ -110,13 +109,6 @@ function LoginForm() {
           {busy ? (<><Loader2 size={17} className="animate-spin" /> Signing in…</>) : "Sign in"}
         </button>
       </form>
-
-      <p className="mt-7 text-center text-[0.9rem] text-ink/55">
-        No account yet?{" "}
-        <Link href="/signup" className="font-semibold text-[green] underline underline-offset-4">
-          Create one
-        </Link>
-      </p>
     </AuthShell>
   );
 }

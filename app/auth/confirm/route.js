@@ -17,10 +17,16 @@ export async function GET(request) {
   const { searchParams, origin } = new URL(request.url);
   const token_hash = searchParams.get("token_hash");
   const type = searchParams.get("type");
-  const next = searchParams.get("next") ?? "/admin/import";
+  // Only same-site paths. "next" is appended to origin, so a value like
+  // "@evil.example" or "//evil.example" would otherwise send the visitor
+  // to another site after signing in.
+  const requested = searchParams.get("next");
+  const next = /^\/(?![\/\\])/.test(requested ?? "") ? requested : "/admin/import";
+  // Members go back to the member sign-in page on a bad link; admins to /login.
+  const retry = next.startsWith("/members") ? "/members/sign-in" : "/login";
 
   if (!token_hash || !type) {
-    return NextResponse.redirect(`${origin}/login?error=invalid-link`);
+    return NextResponse.redirect(`${origin}${retry}?error=invalid-link`);
   }
 
   const cookieStore = await cookies();
@@ -40,7 +46,7 @@ export async function GET(request) {
 
   if (error) {
     // Expired or already used — both are common and both mean "request a new one".
-    return NextResponse.redirect(`${origin}/login?error=link-expired`);
+    return NextResponse.redirect(`${origin}${retry}?error=link-expired`);
   }
 
   return NextResponse.redirect(`${origin}${next}`);

@@ -1,10 +1,10 @@
 /**
- * Shared chrome for /login and /signup.
+ * Shared chrome for /login (admin) and /members/sign-in.
  *
  * Lives here rather than being exported from a page file — importing one
  * route's module into another works, but couples two routes for no reason.
  */
-export function AuthShell({ children }) {
+export function AuthShell({ label = "Admin", children }) {
   return (
     <main className="grid min-h-screen place-items-center bg-sand px-6 py-16">
       <div className="w-full max-w-[26rem]">
@@ -13,7 +13,7 @@ export function AuthShell({ children }) {
             Discover Costa Rica
           </span>
           <span className="mt-1.5 block text-[0.62rem] uppercase tracking-[0.34em] text-ink/40">
-            Admin
+            {label}
           </span>
         </div>
         <div className="rounded-card bg-white p-9 shadow-soft">{children}</div>

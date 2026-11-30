@@ -10,7 +10,8 @@ import { NextResponse } from "next/server";
  *    Without this, Server Components see expired tokens and users get
  *    logged out at random intervals.
  *
- * 2. Redirects anonymous users away from /admin pages.
+ * 2. Redirects anonymous users away from /admin pages and from /members
+ *    (to /members/sign-in), and signed-in users away from the sign-in pages.
  *
  * This is a convenience layer, NOT the security boundary. Middleware can
  * be bypassed by calling the API route directly, which is exactly why
@@ -48,6 +49,17 @@ export async function middleware(request) {
     login.pathname = "/login";
     login.searchParams.set("next", path);
     return NextResponse.redirect(login);
+  }
+
+  const isMemberSignIn = path === "/members/sign-in";
+  const isMembersPage = (path === "/members" || path.startsWith("/members/")) && !isMemberSignIn;
+
+  if (isMembersPage && !user) {
+    return NextResponse.redirect(new URL("/members/sign-in", request.url));
+  }
+
+  if (isMemberSignIn && user) {
+    return NextResponse.redirect(new URL("/members", request.url));
   }
 
   if (path === "/login" && user) {
