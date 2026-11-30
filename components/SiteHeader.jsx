@@ -104,7 +104,7 @@ export default function SiteHeader({ destination, transparent = false }) {
             </span>
           </Link>
 
-          <nav aria-label="Primary" className="ml-auto hidden items-center gap-[2.4rem] lg:flex">
+          <nav aria-label="Primary" className="ml-auto hidden items-center gap-[2.4rem] xl:flex">
             {NAV.map(({ label, href: target }) => (
               <Link
                 key={label}
@@ -118,7 +118,7 @@ export default function SiteHeader({ destination, transparent = false }) {
 
           <Link
             href={`${base}#plan`}
-            className="ml-auto hidden h-14 items-center rounded-tile bg-green px-[1.9rem] text-[0.82rem] font-semibold uppercase tracking-[0.11em] text-white shadow-cta transition-all hover:-translate-y-0.5 hover:bg-green-hi lg:ml-0 lg:inline-flex"
+            className="ml-auto hidden h-14 shrink-0 items-center whitespace-nowrap rounded-tile bg-green px-[0.55rem] min-[1440px]:px-[1.9rem] text-[0.82rem] font-semibold uppercase tracking-[0.11em] text-white shadow-cta transition-all hover:-translate-y-0.5 hover:bg-green-hi xl:ml-0 xl:inline-flex"
           >
             Plan Your Trip
           </Link>
@@ -127,7 +127,7 @@ export default function SiteHeader({ destination, transparent = false }) {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
-            className="ml-auto grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white backdrop-blur-md lg:hidden"
+            className="ml-auto grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white backdrop-blur-md xl:hidden"
           >
             <Menu size={18} />
           </button>
@@ -135,7 +135,7 @@ export default function SiteHeader({ destination, transparent = false }) {
       </header>
 
       <div
-        className={`fixed inset-0 z-[60] overflow-y-auto bg-abyss/[0.97] p-7 backdrop-blur-xl transition-transform duration-500 lg:hidden ${
+        className={`fixed inset-0 z-[60] overflow-y-auto bg-abyss/[0.97] p-7 backdrop-blur-xl transition-transform duration-500 xl:hidden ${
           open ? "translate-y-0" : "-translate-y-full"
         }`}
         aria-hidden={!open}
