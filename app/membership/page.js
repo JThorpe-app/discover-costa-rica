@@ -28,12 +28,12 @@ export const revalidate = 60;
 export const metadata = {
   title: "Three Keys — The Costa Rica insider membership | Discover Costa Rica",
   description:
-    "Your way into the Costa Rica most travelers never find.",
+    "You bring the dates. We’ll do the rest.",
 };
 
 const BENEFITS = [
   {
-    title: "Two trips, planned",
+    title: "Your trips, planned",
     body: "A built itinerary, reservations made on your behalf, and introductions to the people we use on the ground. Twice a year.",
   },
   {
@@ -78,7 +78,7 @@ const PAID = [
   },
   {
     title: "Concierge by the job",
-    body: "Anything beyond the two planned trips is quoted per request, at our cost plus a stated fee, agreed before we start.",
+    body: "Anything beyond your planned trips is quoted per request, at our cost plus a stated fee, agreed before we start.",
   },
 ];
 
