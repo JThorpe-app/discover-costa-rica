@@ -26,7 +26,7 @@ import { isPublisherOwned } from "@/lib/ownership";
 export const revalidate = 60;
 
 export const metadata = {
-  title: "Three Keys — The Costa Rica concierge membership | Discover Costa Rica",
+  title: "Three Keys — The Costa Rica insider membership | Discover Costa Rica",
   description:
     "We work with a selected few hotels and vacation rentals in Costa Rica. Member rates at the hotels we own, two trips planned a year, and the playbook we use ourselves. We never add anything to your rate.",
 };
@@ -94,7 +94,7 @@ export default async function MembershipPage() {
                   alt=""
                   fetchPriority="high"
                   decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover [filter:brightness(.55)_saturate(.85)]"
+                  className="absolute inset-0 h-full w-full object-cover object-[center_70%] [filter:brightness(.55)_saturate(.85)]"
                 />
               ) : (
                 <Scene sky="dusk" />
@@ -115,7 +115,7 @@ export default async function MembershipPage() {
                   <i className="block h-[2px] w-[clamp(1.25rem,4vw,3.6rem)] bg-gold" />
                 </div>
                 <p className="text-[0.78rem] font-semibold uppercase tracking-[0.3em] [text-indent:0.3em] text-white/65">
-                  The Costa Rica concierge membership
+                  The Costa Rica insider membership
                 </p>
 
                 <h1 className="mt-10 font-display text-h1 font-light [text-shadow:0_2px_12px_rgba(0,0,0,.3)]">
@@ -123,11 +123,16 @@ export default async function MembershipPage() {
                   <span className="block italic text-gold">Escape.</span>
                 </h1>
 
-                <p className="mx-auto mt-12 max-w-[640px] text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.6] text-white/85">
-                  We work with a selected few hotels and vacation rentals in Costa Rica.
-                  We own hotels here. We never add anything to your rate. Where a partner
-                  property pays us a commission, it comes out of their side. Members get our
-                  rates, two trips planned a year, and the playbook we use ourselves.
+                <p className="mx-auto mt-12 max-w-[640px] font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-light leading-[1.35] text-white">
+                  Your way into the Costa Rica most travelers never find.
+                </p>
+                <p className="mx-auto mt-6 max-w-[640px] text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.6] text-white/85">
+                  No endless searching, no tourist traps, no guesswork — just the places, the
+                  experiences and the people we’d send our own friends to.
+                </p>
+                <p className="mx-auto mt-4 max-w-[640px] text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.6] text-white/85">
+                  Three Keys gives you two planned escapes a year, insider access to exceptional
+                  places to stay, and the local knowledge we use ourselves.
                 </p>
 
                 <a
@@ -136,6 +141,9 @@ export default async function MembershipPage() {
                 >
                   Apply for membership
                 </a>
+                <p className="mt-5 text-[0.9rem] tracking-[0.04em] text-white/70">
+                  Founding membership — $499 a year.
+                </p>
               </Container>
             </div>
           </section>
