@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Markdown from "@/components/Markdown";
+import TripRequestForm from "@/components/TripRequestForm";
 import { Container, SectionHead } from "@/components/ui";
 import { signOutMember } from "@/app/members/actions";
 import { STATUS_LABEL, emailContact, sortTrips, tripDates, whatsappContact } from "@/lib/members";
@@ -108,9 +109,12 @@ function MemberView({ member, trips, playbook, playbookFailed, whatsapp, email }
           ) : (
             <p className="mx-auto max-w-[52ch] text-center text-lede text-ink/60">
               No trips planned yet.{" "}
-              <a href="#reach-us" className="text-green underline underline-offset-4">Tell us when you’re coming.</a>
+              <a href="#plan" className="text-green underline underline-offset-4">Tell us when you’re coming.</a>
             </p>
           )}
+          <div id="plan" className="mx-auto mt-14 max-w-[52rem] scroll-mt-28">
+            <TripRequestForm />
+          </div>
         </Container>
       </section>
 

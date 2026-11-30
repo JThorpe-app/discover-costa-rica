@@ -17,6 +17,7 @@ export const metadata = { robots: { index: false, follow: false } };
 
 const NAV = [
   ["Applications", "/admin/applications"],
+  ["Requests", "/admin/requests"],
   ["Members", "/admin/members"],
   ["Trips", "/admin/trips"],
   ["Playbook", "/admin/playbook"],

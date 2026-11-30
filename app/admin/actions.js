@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { assertAdmin } from "@/lib/admin-auth";
 import { sendMagicLink } from "@/lib/member-invite";
+import { monthLabel } from "@/lib/trip-requests";
 
 /**
  * Admin writes. Every action calls assertAdmin() first: server actions can
@@ -297,4 +298,76 @@ export async function savePlaybook(formData) {
   revalidatePath("/admin/playbook");
   revalidatePath("/members");
   go("/admin/playbook", outcome === "playbook-saved" ? "ok" : "error", outcome);
+}
+
+/* ------------------------------------------------------------------ */
+/* Trip requests                                                       */
+/* ------------------------------------------------------------------ */
+
+export async function markRequestHandled(formData) {
+  const { supabase: db, user } = await assertAdmin();
+  const reqId = id(formData);
+  if (!reqId) go("/admin/requests", "error", "invalid");
+
+  let outcome;
+  try {
+    const { data, error } = await db.from("trip_requests")
+      .update({ status: "handled", handled_at: new Date().toISOString(), handled_by: user.id })
+      .eq("id", reqId).eq("status", "new").select("id");
+    if (error) throw error;
+    outcome = data.length ? "request-handled" : "request-already-handled";
+  } catch (e) {
+    fail("mark request handled", e);
+    outcome = "failed";
+  }
+  revalidatePath("/admin/requests");
+  go("/admin/requests", outcome === "request-handled" ? "ok" : "error", outcome);
+}
+
+/**
+ * Turns a request into a planning trip with its dates filled in (no dates
+ * for a month-only request) and opens the trip for editing. The request is
+ * claimed first (status new → handled) so two clicks can't make two trips.
+ */
+export async function convertRequestToTrip(formData) {
+  const { supabase: db, user } = await assertAdmin();
+  const reqId = id(formData);
+  if (!reqId) go("/admin/requests", "error", "invalid");
+
+  let outcome, tripId;
+  try {
+    const { data: claimed, error: claimError } = await db.from("trip_requests")
+      .update({ status: "handled", handled_at: new Date().toISOString(), handled_by: user.id })
+      .eq("id", reqId).eq("status", "new")
+      .select("id, member_id, arrives_on, departs_on, travel_month, notes");
+    if (claimError) throw claimError;
+    const r = claimed?.[0];
+    if (!r) outcome = "request-already-handled";
+    else {
+      const { data: trip, error: tripError } = await db.from("member_trips").insert({
+        member_id: r.member_id,
+        title: monthLabel((r.arrives_on ?? r.travel_month).slice(0, 7)),
+        starts_on: r.arrives_on,
+        ends_on: r.departs_on,
+        status: "planning",
+        internal_notes: r.notes ? `From the member’s request:\n${r.notes}` : null,
+      }).select("id").single();
+      if (tripError) {
+        // Release the claim so the request can be converted again.
+        await db.from("trip_requests").update({ status: "new", handled_at: null, handled_by: null }).eq("id", r.id);
+        throw tripError;
+      }
+      tripId = trip.id;
+      const { error: linkError } = await db.from("trip_requests").update({ trip_id: trip.id }).eq("id", r.id);
+      if (linkError) fail("link request to trip", linkError); // the trip exists; the link is a convenience
+      outcome = "request-converted";
+    }
+  } catch (e) {
+    fail("convert request", e);
+    outcome = "failed";
+  }
+  revalidatePath("/admin/requests");
+  revalidatePath("/admin/trips");
+  if (tripId) go(`/admin/trips/${tripId}`, "ok", outcome);
+  go("/admin/requests", "error", outcome);
 }
