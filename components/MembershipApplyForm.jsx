@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import { applyForMembership } from "@/app/membership/actions";
 
@@ -10,7 +11,12 @@ const label = "block text-[0.78rem] font-semibold uppercase tracking-[0.12em] te
 export default function MembershipApplyForm({ destinations = [] }) {
   const [state, action] = useFormState(applyForMembership, null);
 
-  if (state?.ok) {
+  // Surface a failed insert in the browser console as well as on the page.
+  useEffect(() => {
+    if (state?.error) console.error("Membership application failed:", state.error);
+  }, [state]);
+
+  if (state?.ok === true) {
     return (
       <div role="status" className="rounded-card bg-white p-10 text-center shadow-soft">
         <h3 className="font-display text-h3 font-normal text-navy">Application received</h3>
@@ -80,8 +86,8 @@ export default function MembershipApplyForm({ destinations = [] }) {
 
       {/* Honeypot — hidden from people and screen readers. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="ma-company">Company</label>
-        <input id="ma-company" name="company" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="ma-hp">Leave this field empty</label>
+        <input id="ma-hp" name="ma_hp" tabIndex={-1} autoComplete="off" />
       </div>
 
       {state?.message && (

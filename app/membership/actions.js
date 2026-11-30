@@ -11,11 +11,20 @@ import { supabase } from "@/lib/destinations";
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 // Loose, matching the database check: digits, spaces, + ( ) . - / x, 7+ digits.
 const PHONE = /^[0-9 +().\-/xX]+$/;
+const FAILED =
+  "Your application didn’t go through. Please try again in a moment, or email us if it keeps happening.";
 const clip = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 export async function applyForMembership(_prev, formData) {
-  // Honeypot: real visitors never see or fill this field.
-  if (clip(formData.get("company"), 200)) return { ok: true };
+  // Honeypot. It used to be named "company", which browsers autofill with the
+  // visitor's organisation even though it is hidden, so real applications were
+  // dropped while the page said "Application received". The name now matches
+  // no autofill category. A filled honeypot is reported as a failure, never as
+  // success: success is shown only after a row is actually written.
+  if (clip(formData.get("ma_hp"), 200)) {
+    console.warn("applyForMembership: honeypot filled; nothing written");
+    return { ok: false, message: FAILED, error: { code: "honeypot" } };
+  }
 
   const name = clip(formData.get("name"), 200);
   const email = clip(formData.get("email"), 320).toLowerCase();
@@ -36,15 +45,24 @@ export async function applyForMembership(_prev, formData) {
     return { ok: false, errors, values: { name, email, destination, notes, phone, smsConsent } };
   }
 
-  const { error } = await supabase
-    .from("membership_applications")
-    .insert({ name, email, destination, notes, phone, sms_consent: smsConsent });
+  // Plain insert: no .select() / returning. Visitors have no SELECT grant,
+  // so asking for the row back would fail even when the insert succeeded.
+  let error;
+  try {
+    ({ error } = await supabase
+      .from("membership_applications")
+      .insert({ name, email, destination, notes, phone, sms_consent: smsConsent }));
+  } catch (e) {
+    error = { code: "network", message: e?.message ?? String(e) };
+  }
 
   if (error) {
     console.error("applyForMembership", error.code, error.message);
     return {
       ok: false,
-      message: "Your application didn’t go through. Please try again in a moment.",
+      message: FAILED,
+      // Passed to the browser so the form can log it to the console.
+      error: { code: error.code ?? null, message: error.message ?? null },
       values: { name, email, destination, notes, phone, smsConsent },
     };
   }
