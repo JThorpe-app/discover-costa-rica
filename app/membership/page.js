@@ -83,6 +83,15 @@ const PAID = [
   },
 ];
 
+// Hero shade: the photo stays bright at the top, deepens behind the body
+// copy and price, and an oval of shade sits behind the text block, where
+// the headline crosses the bright surf. Tuned so the gold "Escape." keeps
+// 3:1 and the small kicker 4.5:1 (WCAG AA) at desktop and phone widths.
+const HERO_SHADE = [
+  "radial-gradient(ellipse 46% 40% at 50% 48%, rgba(23,23,26,.42) 0%, rgba(23,23,26,.25) 45%, rgba(23,23,26,0) 100%)",
+  "linear-gradient(180deg, rgba(23,23,26,.28) 0%, rgba(23,23,26,.20) 30%, rgba(23,23,26,.55) 60%, rgba(23,23,26,.88) 84%, rgba(23,23,26,1) 100%)",
+].join(", ");
+
 export default async function MembershipPage() {
   // /membership sits outside /[destination], but the shared header and
   // footer need one. Same resolution as the root redirect.
@@ -112,7 +121,7 @@ export default async function MembershipPage() {
                   alt=""
                   fetchPriority="high"
                   decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover object-[center_70%] [filter:brightness(.55)_saturate(.85)]"
+                  className="absolute inset-0 h-full w-full object-cover object-[center_70%] [filter:brightness(.72)_saturate(.9)]"
                 />
               ) : (
                 <Scene sky="dusk" />
@@ -120,7 +129,8 @@ export default async function MembershipPage() {
             </div>
             <div
               aria-hidden="true"
-              className="absolute inset-0 z-[2] bg-[linear-gradient(180deg,rgba(23,23,26,.55)_0%,rgba(23,23,26,.35)_45%,rgba(23,23,26,1)_100%)]"
+              className="absolute inset-0 z-[2]"
+              style={{ background: HERO_SHADE }}
             />
 
             <div className="relative z-[3] w-full pb-16 pt-6 text-center">
@@ -132,7 +142,7 @@ export default async function MembershipPage() {
                   </span>
                   <i className="block h-[2px] w-[clamp(1.25rem,4vw,3.6rem)] bg-gold" />
                 </div>
-                <p className="text-[0.78rem] font-semibold uppercase tracking-[0.3em] [text-indent:0.3em] text-white/65">
+                <p className="text-[0.78rem] font-semibold uppercase tracking-[0.3em] [text-indent:0.3em] text-white/85">
                   The Costa Rica insider membership
                 </p>
 
