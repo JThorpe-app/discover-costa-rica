@@ -118,7 +118,9 @@ export default async function MembershipPage() {
                   The Costa Rica insider membership
                 </p>
 
-                <h1 className="mt-6 font-display text-h1 font-light [text-shadow:0_2px_12px_rgba(0,0,0,.3)]">
+                {/* On short screens (laptops at 768px tall) the headline also scales with
+                    height, so the Apply button stays above the fold. */}
+                <h1 className="mt-6 font-display text-h1 [@media(max-height:820px)]:text-[length:max(2.99rem,min(9.24vw,11svh))] font-light [text-shadow:0_2px_12px_rgba(0,0,0,.3)]">
                   <span className="block">Ctrl. Alt.</span>
                   <span className="block italic text-gold">Escape.</span>
                 </h1>
