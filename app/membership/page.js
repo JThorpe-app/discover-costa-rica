@@ -33,20 +33,28 @@ export const metadata = {
 
 const BENEFITS = [
   {
-    title: "Member rates",
-    body: "The rate we set for members at the properties we own, and at partner properties that extend it to you.",
-  },
-  {
     title: "Two trips, planned",
-    body: "Twice a year we plan a trip end to end — where to stay, how to get there, and what each day holds.",
+    body: "A built itinerary, reservations made on your behalf, and introductions to the people we use on the ground. Twice a year.",
   },
   {
-    title: "The playbook",
-    body: "The notes we use ourselves: the rooms worth asking for, when to go where, and the guides and drivers we call.",
+    title: "15% member rate",
+    body: "At every property we own, every time you stay.",
+  },
+  {
+    title: "Cancel without penalty",
+    body: "Free cancellation up to 48 hours before arrival at the properties we own. No deposits held, no arguments.",
+  },
+  {
+    title: "A night and a dinner, on us",
+    body: "One complimentary night a year at a property we own, and dinner for two at our restaurant.",
   },
   {
     title: "Priority on reservations",
     body: "Two rooms held for members in each peak window until 30 days out, first come among members.",
+  },
+  {
+    title: "The playbook",
+    body: "Where to stay, what to do, who to trust. Written from the ground and corrected as things change.",
   },
 ];
 
@@ -154,7 +162,7 @@ export default async function MembershipPage() {
           <section className="pb-section">
             <Container>
               <BandHead eyebrow="Membership" title="What members get" />
-              <div className="grid grid-cols-1 gap-px overflow-hidden rounded-card bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-px overflow-hidden rounded-card bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
                 {BENEFITS.map((b, i) => (
                   <Reveal key={b.title} delay={i * 70} className="h-full">
                     <div className="h-full bg-charcoal p-8">
