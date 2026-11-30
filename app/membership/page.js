@@ -60,6 +60,7 @@ const BENEFITS = [
 
 // Fine print under the founding price.
 const TERMS = [
+  "Two trips planned per membership year.",
   "One complimentary night per membership year at a property we own, subject to availability.",
   "Dinner for two at our restaurant once per membership year, including one drink each.",
   "Free cancellation up to 48 hours before arrival at properties we own, or 7 days during high season (1 December – 30 April).",
@@ -142,15 +143,12 @@ export default async function MembershipPage() {
                 </h1>
 
                 <p className="mx-auto mt-6 max-w-[760px] font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-light leading-[1.35] text-white">
-                  Your way into the Costa Rica most travelers never find.
+                  You bring the dates. We’ll do the rest.
                 </p>
                 <p className="mx-auto mt-3 max-w-[720px] text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.6] text-white/85">
-                  No endless searching, no tourist traps, no guesswork — just the places, the
-                  experiences and the people we’d send our own friends to.
-                </p>
-                <p className="mx-auto mt-2 max-w-[720px] text-[clamp(1.05rem,1.6vw,1.35rem)] leading-[1.6] text-white/85">
-                  Three Keys gives you two planned escapes a year, insider access to exceptional
-                  places to stay, and the local knowledge we use ourselves.
+                  Where to stay, what to do, who to call when plans change. Member rates at
+                  the properties we work with, a night and a dinner on us, and someone
+                  in-country who picks up the phone.
                 </p>
 
                 <a
